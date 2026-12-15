@@ -12,10 +12,10 @@ from sizelib import human_rate, rate
 
 ## `rate` - Helper Functions
 
-- **Bytes (Binary) Helpers –** Methods like `b_s()`, `kib_s()`, `mib_s()`, `gib_s()`, `tib_s()`, `pib_s()`, `eib_s()`, `zib_s()`, and `yib_s()` return binary (base 2 / 1024) byte-per-second calculations.
-- **Bytes (Decimal) Helpers –** Methods like `b_s()`, `kb_s()`, `mb_s()`, `gb_s()`, `tb_s()`, `pb_s()`, `eb_s()`, `zb_s()`, and `yb_s()` return decimal (base 10 / 1000) byte-per-second calculations.
-- **Bits (Binary) Helpers –** Methods like `bps()`, `kibps()`, `mibps()`, `gibps()`, `tibps()`, `pibps()`, `eibps()`, `zibps()`, and `yibps()` return binary (base 2 / 1024) bit-per-second calculations.
-- **Bits (Decimal) Helpers –** Methods like `bps()`, `kbps()`, `mbps()`, `gbps()`, `tbps()`, `pbps()`, `ebps()`, `zbps()`, and `ybps()` return decimal (base 10 / 1000) bit-per-second calculations.
+- **Bytes (Binary) Helpers –** Methods like `kib_s()`, `mib_s()`, `gib_s()`, `tib_s()`, `pib_s()`, `eib_s()`, `zib_s()`, and `yib_s()` return binary (base 2 / 1024) byte-per-second calculations (`b_s()` is the shared base unit, `1`).
+- **Bytes (Decimal) Helpers –** Methods like `kb_s()`, `mb_s()`, `gb_s()`, `tb_s()`, `pb_s()`, `eb_s()`, `zb_s()`, and `yb_s()` return decimal (base 10 / 1000) byte-per-second calculations.
+- **Bits (Binary) Helpers –** Methods like `kibps()`, `mibps()`, `gibps()`, `tibps()`, `pibps()`, `eibps()`, `zibps()`, and `yibps()` return binary (base 2 / 1024) bit-per-second calculations (`bps()` is the shared base unit, `1`).
+- **Bits (Decimal) Helpers –** Methods like `kbps()`, `mbps()`, `gbps()`, `tbps()`, `pbps()`, `ebps()`, `zbps()`, and `ybps()` return decimal (base 10 / 1000) bit-per-second calculations.
 - **Type Preservation –** Preserves input types (accepts and returns `int` or `float` without casting) to avoid arithmetic precision loss.
 
 ### API Signature
@@ -42,7 +42,7 @@ sizelib.rate.<helper>(value: int | float) -> int | float
 
 | Helper Method | Base | Multiplier Scale (bytes/s) | Value (e.g. for input 1) |
 | :--- | :--- | :--- | :--- |
-| `rate.b_s(value)` | DEC (10) | 1 | 1 |
+| `rate.b_s(value)` | BIN/DEC (shared) | 1 | 1 |
 | `rate.kb_s(value)` | DEC (10) | 1,000 | 1,000 |
 | `rate.mb_s(value)` | DEC (10) | 1,000^2 | 1,000,000 |
 | `rate.gb_s(value)` | DEC (10) | 1,000^3 | 1,000,000,000 |
@@ -70,7 +70,7 @@ sizelib.rate.<helper>(value: int | float) -> int | float
 
 | Helper Method | Base | Multiplier Scale (bits/s) | Value (e.g. for input 1) |
 | :--- | :--- | :--- | :--- |
-| `rate.bps(value)` | DEC (10) | 1 | 1 |
+| `rate.bps(value)` | BIN/DEC (shared) | 1 | 1 |
 | `rate.kbps(value)` | DEC (10) | 1,000 | 1,000 |
 | `rate.mbps(value)` | DEC (10) | 1,000^2 | 1,000,000 |
 | `rate.gbps(value)` | DEC (10) | 1,000^3 | 1,000,000,000 |
@@ -121,10 +121,10 @@ print(type(THROUGHPUT))                 # Output: <class 'float'>
 
 ---
 
-## `human_rate()` - Format Rates
+## `human_rate()` - Format Rate
 
 - **String Formatting –** Converts raw bytes or bits per second into readable rate strings like `10 MiB/s`, `20 GB/s`, or `100 Mbps`.
-- **Smart Decimal Precision –** Auto-rounds and formats fractional rates cleanly up to 2 decimal places.
+- **Decimal Precision –** Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 - **Dual Bases & Bitrate Modes –** Supports binary bytes (`KiB/s`), decimal bytes (`KB/s`), binary bits (`Kibps`), and decimal bits (`kbps`).
 
 ### API Signature

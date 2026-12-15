@@ -12,8 +12,8 @@ from sizelib import human_size, size
 
 ## `size` - Helper Functions
 
-- **Binary Helpers –** Methods like `kib()`, `mib()`, `gib()`, `tib()`, `pib()`, `eib()`, `zib()`, and `yib()` return 1024-based unit calculations.
-- **Decimal Helpers –** Methods like `b()`, `kb()`, `mb()`, `gb()`, `tb()`, `pb()`, `eb()`, `zb()`, and `yb()` return 1000-based unit calculations.
+- **Binary Helpers –** Methods like `kib()`, `mib()`, `gib()`, `tib()`, `pib()`, `eib()`, `zib()`, and `yib()` return 1024-based unit calculations (`b()` is the shared base unit, `1`).
+- **Decimal Helpers –** Methods like `kb()`, `mb()`, `gb()`, `tb()`, `pb()`, `eb()`, `zb()`, and `yb()` return 1000-based unit calculations.
 - **Type Preservation –** Preserves input types (accepts and returns `int` or `float` without casting) to avoid arithmetic precision loss.
 
 ### API Signature
@@ -40,7 +40,7 @@ sizelib.size.<helper>(value: int | float) -> int | float
 
 | Helper Method | Base | Multiplier Scale | Value (e.g. for input 1) |
 | :--- | :--- | :--- | :--- |
-| `size.b(value)` | DEC (10) | 1 | 1 |
+| `size.b(value)` | BIN/DEC (shared) | 1 | 1 |
 | `size.kb(value)` | DEC (10) | 1,000 | 1,000 |
 | `size.mb(value)` | DEC (10) | 1,000^2 | 1,000,000 |
 | `size.gb(value)` | DEC (10) | 1,000^3 | 1,000,000,000 |
@@ -91,7 +91,7 @@ print(type(BUFFER_SIZE))         # Output: <class 'float'>
 ## `human_size()` - Format Bytes
 
 - **String Formatting –** Converts raw byte values back into clean, readable strings like `2 GiB` or `50 GB`.
-- **Smart Decimal Precision –** Auto-rounds and formats fractional sizes cleanly up to 2 decimal places.
+- **Decimal Precision –** Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 - **Dual Bases –** Supports base=2 (binary 1024) and base=10 (decimal 1000) formatting output units.
 
 ### API Signature

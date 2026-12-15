@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-15
+
+### Changed
+- Bumped `requires-python` to `>=3.10` and removed Python `3.8` / `3.9` classifiers in `pyproject.toml`.
+
+### Fixed
+- Validated `base` before the `size_bytes == 0` early return in `human_size()` so `human_size(0, base=5)` and `human_size(0, base=None)` raise `ValueError`, matching `human_rate()`.
+
 ## [0.4.0] - 2026-09-02
 
 ### Added
