@@ -74,10 +74,10 @@ print(type(BOOST_CLOCK))             # Output: <class 'float'>
 
 ---
 
-## `human_freq()` - Format Frequencies
+## `human_freq()` - Format Freq
 
 - **String Formatting –** Converts raw Hertz values into clean, human-readable frequency strings like `44.10 kHz`, `800 MHz`, `3.20 GHz`, or `1.50 THz`.
-- **Smart Decimal Precision –** Auto-rounds and formats fractional frequencies cleanly up to 2 decimal places.
+- **Decimal Precision –** Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 - **Full SI Range –** Automatically escalates across Hz, kHz, MHz, GHz, THz, PHz, EHz, ZHz, and YHz.
 
 ### API Signature

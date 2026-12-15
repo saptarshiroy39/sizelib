@@ -1,8 +1,6 @@
 def human_size(size_bytes: int | float, base: int = 2) -> str:
     if size_bytes < 0:
         raise ValueError("Size cannot be negative")
-    if size_bytes == 0:
-        return "0 B"
 
     if base == 2:
         divisor = 1024
@@ -12,6 +10,9 @@ def human_size(size_bytes: int | float, base: int = 2) -> str:
         units = ["B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"]
     else:
         raise ValueError("Base must be 2 or 10")
+
+    if size_bytes == 0:
+        return "0 B"
 
     unit_index = 0
     val = float(size_bytes)

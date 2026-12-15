@@ -13,7 +13,7 @@ from sizelib import human_time, time
 ## `time` - Helper Functions
 
 - **Time Scaling Helpers –** Methods like `ms()`, `s()`, `m()`, `h()`, `d()`, `w()`, `m28()`, `m29()`, `m30()`, `m31()`, `y()`, and `ly()` return second-scaled calculations.
-- **Type Preservation –** Preserves input types (accepts and returns `int` or `float` without casting) to avoid arithmetic precision loss.
+- **Type Preservation –** Maintains input types (`int` or `float`) for all helpers except `time.ms()`, which always returns `float` (since `MS = 0.001`).
 
 ### API Signature
 
@@ -89,7 +89,7 @@ print(type(INTERVAL))    # Output: <class 'float'>
 ## `human_time()` - Format Times
 
 - **String Formatting –** Converts raw second values into clean, human-readable duration strings like `5 ms`, `45 s`, `1.50 h`, `2 d`, or `3 w`.
-- **Smart Decimal Precision –** Auto-rounds and formats fractional durations cleanly up to 2 decimal places.
+- **Decimal Precision –** Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 
 ### API Signature
 
