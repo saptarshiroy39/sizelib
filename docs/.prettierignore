@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.source/
+pnpm-lock.yaml
+next-env.d.ts
+tsconfig.tsbuildinfo
+AGENTS.md
+README.md
+content/**/*.mdx

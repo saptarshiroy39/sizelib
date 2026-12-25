@@ -1,0 +1,71 @@
+---
+title: human_freq() - Format Frequency
+description: Convert raw Hertz values into human-readable frequency strings.
+icon: Run
+---
+
+- **Frequency Formatting** - Converts raw Hertz values into clean, readable frequency strings like `44.10 kHz`, `800 MHz`, `3.20 GHz`.
+- **Smart Decimal Precision** - Formats floats/decimals cleanly up to 2 decimal places.
+- **Full SI Range** - Automatically escalates across `Hz`, `kHz`, `MHz`, `GHz`, `THz`, `PHz`, `EHz`, `ZHz`, and `YHz`.
+
+## Signature
+
+```python
+sizelib.human_freq(hz: int | float) -> str
+```
+
+Formats raw Hertz value into a clean, human-readable frequency string.
+
+## Parameters
+
+<TypeTable
+  type={{
+    hz: {
+      description: "The frequency in Hertz (Hz). Must not be negative.",
+      type: "int | float",
+      required: true,
+    },
+  }}
+/>
+
+## Returns
+
+`str` - Formatted human-readable frequency string.
+
+<Callout title="Validation" type="warn">
+  Passing a negative `hz` value raises `ValueError`.
+</Callout>
+
+## Unit Escalation
+
+| Unit | Scale Divisor | Unit Escalation Order |
+| --- | --- | --- |
+| Frequency Units | `1000` | `Hz -> kHz -> MHz -> GHz -> THz -> PHz -> EHz -> ZHz -> YHz` |
+
+## Usage
+
+### Examples
+
+```python title="human_freq() - Usage"
+from sizelib import freq, human_freq
+
+print(human_freq(44100))             # Output: 44.10 kHz
+print(human_freq(freq.mhz(800)))     # Output: 800 MHz
+print(human_freq(freq.ghz(3.2)))     # Output: 3.20 GHz
+print(human_freq(freq.thz(1.5)))     # Output: 1.50 THz
+```
+
+### Edge Cases & Exceptions
+
+```python title="human_freq() - Edge Cases & Exceptions"
+from sizelib import human_freq
+
+# Zero Hz input
+print(human_freq(0))                 # Output: 0 Hz
+
+# Negative values raise ValueError
+try:
+    human_freq(-100)
+except ValueError as e:
+    print(e)                         # Output: Frequency cannot be negative
+```

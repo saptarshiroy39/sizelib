@@ -1,0 +1,50 @@
+---
+title: Installation
+description: Install sizelib from PyPI and verify your setup.
+icon: Download
+---
+
+<Steps>
+<Step>
+
+### Install from PyPI
+
+Install `sizelib` using `uv`, `pip`, or `poetry`:
+
+<CodeBlockTabs groupId="package-manager" defaultValue="uv" persist>
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="uv"><Uv variant="mono" aria-hidden="true" />uv</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pip"><Python variant="mono" aria-hidden="true" />pip</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="poetry"><Poetry variant="mono" aria-hidden="true" />poetry</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="uv">
+    ```bash
+    uv add sizelib
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="pip">
+    ```bash
+    pip install sizelib
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="poetry">
+    ```bash
+    poetry add sizelib
+    ```
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+</Step>
+
+<Step>
+
+### Verify Installation
+
+```python title="Verify Version"
+import sizelib
+
+print(sizelib.__version__)
+```
+
+</Step>
+</Steps>

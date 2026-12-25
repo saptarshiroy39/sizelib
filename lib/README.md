@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/saptarshiroy39/sizelib/refs/heads/main/web/public/Sizelib.svg" alt="📄" width="128">
+  <img src="https://raw.githubusercontent.com/saptarshiroy39/sizelib/refs/heads/main/docs/public/Sizelib.svg" alt="📄" width="128">
   <br>
   <b>Sizelib</b>
 </h1>
@@ -137,6 +137,7 @@ BUFFER_RATE = rate.mibps(50)  # 50 Mibps (52428800 bits/s)
 INTERNET_SPEED = rate.gbps(1)  # 1 Gbps (1000000000 bits/s)
 DOWNLOAD_SPEED = rate.mb_s(12.5)  # 12.5 MB/s (12500000 bytes/s)
 DISK_WRITE_RATE = rate.mib_s(500)  # 500 MiB/s (524288000 bytes/s)
+```
 
 `Humanize Rates (human_rate)`
 
@@ -180,7 +181,7 @@ print(human_rate(rate.mibps(2), base=2, bits=True)) # Output: 2 Mibps
 | # | COMPONENT | DESCRIPTION | STACK |
 | :---: | :---: | :---: | :---: |
 | 1️⃣ | **Sizelib SDK** | Python library for size, time, frequency & rate calculations and humanization | **_Python_** |
-| 2️⃣ | **Sizelib Docs** | Official documentation & web interface | **_Next.js_**, **_Tailwind_**, **_Vercel_** |
+| 2️⃣ | [**Sizelib Docs**](https://sizelib.saptarshiroy.com) | Official documentation & web interface | **_Next.js_**, **_Fumadocs_**, **_Tailwind_**, **_Vercel_** |
 
 ---
 
