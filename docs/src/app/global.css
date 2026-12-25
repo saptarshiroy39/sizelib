@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+@theme {
+  --color-fd-primary: oklch(0.52 0.105 223.128);
+  --color-fd-primary-foreground: oklch(0.984 0.019 200.873);
+  --color-fd-ring: oklch(0.609 0.126 221.723);
+}
+
+.dark {
+  --color-fd-primary: oklch(0.715 0.143 215.221);
+  --color-fd-primary-foreground: oklch(0.145 0 0);
+  --color-fd-ring: oklch(0.715 0.143 215.221);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-geist-serif);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scrollbar-gutter: stable;
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+.prose :is(h1, h2, h3) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+#nd-notebook-layout:has(> div[style*="100vh"]) {
+  display: block !important;
+}
+
+#nd-notebook-layout:has(> div[style*="100vh"]) > :not(div[style*="100vh"]) {
+  display: none !important;
+}
+
+#nd-notebook-layout > div[style*="100vh"] {
+  font-family: var(--font-sans) !important;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) p {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}

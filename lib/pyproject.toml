@@ -27,7 +27,7 @@ classifiers = [
 [project.urls]
 "Repository" = "https://github.com/saptarshiroy39/sizelib"
 "Homepage" = "https://pypi.org/project/sizelib"
-"Documentation" = "https://sizelib.hirishi.in"
+"Documentation" = "https://sizelib.saptarshiroy.com"
 "Changelog" = "https://github.com/saptarshiroy39/sizelib/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/saptarshiroy39/sizelib/issues"
 

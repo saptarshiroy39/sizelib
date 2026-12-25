@@ -1,0 +1,25 @@
+{
+  "title": "Sizelib",
+  "pages": [
+    "---Getting Started---",
+    "overview",
+    "introduction",
+    "installation",
+    "---API Reference---",
+    "size",
+    "human_size",
+    "time",
+    "human_time",
+    "freq",
+    "human_freq",
+    "rate",
+    "human_rate",
+    "---AI Resources---",
+    "mcp",
+    "[FileText][LLMs.txt](/llms.txt)",
+    "---Information---",
+    "author",
+    "changelog",
+    "resources"
+  ]
+}
