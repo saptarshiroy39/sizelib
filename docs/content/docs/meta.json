@@ -1,0 +1,23 @@
+{
+  "title": "Sizelib",
+  "pages": [
+    "---Getting Started---",
+    "overview",
+    "introduction",
+    "installation",
+    "mcp",
+    "---API Reference---",
+    "size",
+    "human_size",
+    "time",
+    "human_time",
+    "freq",
+    "human_freq",
+    "rate",
+    "human_rate",
+    "---Information---",
+    "author",
+    "changelog",
+    "resources"
+  ]
+}

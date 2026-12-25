@@ -1,0 +1,102 @@
+---
+title: AI & MCP
+description: Connect AI coding assistants to sizelib docs via MCP or LLM-ready Markdown.
+icon: Mcp
+---
+
+Connect AI coding assistants directly to live sizelib documentation using the remote MCP server or plain Markdown endpoints.
+
+## MCP Server
+
+```text
+https://sizelib.saptarshi.roy/api/mcp
+```
+
+## Client Setup
+
+<CodeBlockTabs groupId="mcp-client" defaultValue="mcp" persist>
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="mcp"><IconMcp aria-hidden="true" />MCP</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="claude-code"><ClaudeCode variant="mono" aria-hidden="true" />Claude Code</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="codex"><CodexOpenai variant="mono" aria-hidden="true" />Codex</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="cursor"><Cursor variant="mono" aria-hidden="true" />Cursor</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="vscode"><VisualStudioCode aria-hidden="true" />VS Code</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="antigravity"><AntigravityGoogle variant="mono" aria-hidden="true" />Antigravity</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="devin"><Devin aria-hidden="true" />Devin</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="mcp">
+    ```json title="mcp.json"
+    {
+      "mcpServers": {
+        "sizelib-docs": {
+          "url": "https://sizelib.saptarshi.roy/api/mcp"
+        }
+      }
+    }
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="claude-code">
+    ```bash
+    claude mcp add --transport http sizelib-docs https://sizelib.saptarshi.roy/api/mcp
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="codex">
+    ```bash
+    codex mcp add sizelib-docs --url https://sizelib.saptarshi.roy/api/mcp
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="cursor">
+    ```json title=".cursor/mcp.json"
+    {
+      "mcpServers": {
+        "sizelib-docs": {
+          "type": "http",
+          "url": "https://sizelib.saptarshi.roy/api/mcp"
+        }
+      }
+    }
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="vscode">
+    ```json title=".vscode/mcp.json"
+    {
+      "servers": {
+        "sizelib-docs": {
+          "type": "http",
+          "url": "https://sizelib.saptarshi.roy/api/mcp"
+        }
+      }
+    }
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="antigravity">
+    ```json title="~/.gemini/config/mcp_config.json"
+    {
+      "mcpServers": {
+        "sizelib-docs": {
+          "url": "https://sizelib.saptarshi.roy/api/mcp"
+        }
+      }
+    }
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="devin">
+    ```bash
+    devin mcp add sizelib-docs https://sizelib.saptarshi.roy/api/mcp
+    ```
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Available Tools
+
+| Tool | Description | Input |
+| --- | --- | --- |
+| `search` | Search docs pages by query | `query` (string) |
+| `list_pages` | List all docs pages with their URLs | None |
+| `get_page` | Fetch the Markdown content of a docs page | `url` (string) |
+
+## LLM-Ready Docs
+
+- **Index**: [`llms.txt`](https://sizelib.saptarshi.roy/llms.txt) - Structured list of all documentation pages.
+- **Full Docs**: [`llms-full.txt`](https://sizelib.saptarshi.roy/llms-full.txt) - Complete documentation concatenated into one Markdown file.
+- **Single Page**: Append `.md` or `.txt` to any docs page URL (for example, `https://sizelib.saptarshi.roy/installation.md`).

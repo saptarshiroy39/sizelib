@@ -1,0 +1,88 @@
+---
+title: human_size() - Format Bytes
+description: Convert raw byte counts into human-readable binary or decimal strings.
+icon: Run
+---
+
+- **String Formatting** - Converts raw bytes back into readable strings like `2 GiB` or `50 GB`.
+- **Smart Decimal Precision** - Formats floats/decimals cleanly up to 2 decimal places.
+- **Dual Bases** - Supports `base=2` (binary) and `base=10` (decimal) formatting output units.
+
+## Signature
+
+```python
+sizelib.human_size(size_bytes: int | float, base: int = 2) -> str
+```
+
+Formats a raw byte count into a clean, human-readable string.
+
+## Parameters
+
+<TypeTable
+  type={{
+    size_bytes: {
+      description: "The raw size in bytes. Must not be negative.",
+      type: "int | float",
+      required: true,
+    },
+    base: {
+      description: "Unit base. 2 for binary, 10 for decimal.",
+      type: "int",
+      default: "2",
+    },
+  }}
+/>
+
+## Returns
+
+`str` - Formatted human-readable byte string.
+
+<Callout title="Validation" type="warn">
+  Passing a negative `size_bytes` or a `base` other than `2` or `10` raises `ValueError`.
+</Callout>
+
+## Unit Escalation
+
+| Base | Divisor | Unit Escalation Order |
+| --- | --- | --- |
+| Base 2 (Binary) | `1024` | `B -> KiB -> MiB -> GiB -> TiB -> PiB -> EiB -> ZiB -> YiB` |
+| Base 10 (Decimal) | `1000` | `B -> KB -> MB -> GB -> TB -> PB -> EB -> ZB -> YB` |
+
+## Usage
+
+### Examples
+
+```python title="human_size() - API"
+from sizelib import human_size, size
+
+# Default binary formatting (base 2 / 1024)
+print(human_size(10485760))              # Output: 10 MiB
+print(human_size(1500000))               # Output: 1.43 MiB
+print(human_size(size.gib(2.5)))         # Output: 2.50 GiB
+
+# Decimal formatting (base 10 / 1000)
+print(human_size(5000000000, base=10))   # Output: 5 GB
+print(human_size(1500000, base=10))      # Output: 1.50 MB
+print(human_size(size.gb(50), base=10))  # Output: 50 GB
+```
+
+### Edge Cases & Exceptions
+
+```python title="human_size() - Edge Cases & Exceptions"
+from sizelib import human_size
+
+# Zero byte input
+print(human_size(0))                     # Output: 0 B
+
+# Negative values raise ValueError
+try:
+    human_size(-5)
+except ValueError as e:
+    print(e)                             # Output: Size cannot be negative
+
+# Invalid base parameter raises ValueError
+try:
+    human_size(100, base=5)
+except ValueError as e:
+    print(e)                             # Output: Base must be 2 or 10
+```

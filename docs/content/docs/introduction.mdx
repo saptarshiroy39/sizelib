@@ -1,0 +1,32 @@
+---
+title: What is sizelib?
+description: Type-safe Python helpers and humanizers for sizes, times, frequencies, and rates.
+icon: Book
+---
+
+`sizelib` is a Python library for calculating and humanizing file sizes, times, frequencies & data transfer rates. It offers a zero-overhead and highly readable API.
+
+## Key Features
+
+- **Size Helper Functions** - Define constraints easily using binary (`base=2` / 1024) or decimal (`base=10` / 1000) helper methods with [`size`](./size.mdx).
+- **Humanizing Byte Sizes** - Convert raw byte values back into clean, readable strings using [`human_size()`](./human_size.mdx).
+- **Time Helper Functions** - Define time units cleanly in seconds (`ms`, `s`, `m`, `h`, `d`, `w`, `m28`..`m31`, `y`, `ly`) with [`time`](./time.mdx).
+- **Humanizing Times** - Convert raw second values into readable duration strings using [`human_time()`](./human_time.mdx).
+- **Frequency Helper Functions** - Define frequency units cleanly in Hertz (`hz`, `khz`, `mhz`, `ghz`, `thz`, `phz`, `ehz`, `zhz`, `yhz`) with [`freq`](./freq.mdx).
+- **Humanizing Frequencies** - Convert raw Hertz values into readable frequency strings using [`human_freq()`](./human_freq.mdx).
+- **Rate Helper Functions** - Define data transfer rate and bandwidth constraints cleanly (`bps`..`ybps`, `b_s`, `kib_s`..`yib_s`, `kb_s`..`yb_s`) with [`rate`](./rate.mdx).
+- **Humanizing Rates** - Convert raw bit or byte rates into readable rate strings using [`human_rate()`](./human_rate.mdx).
+- **Type Preservation** - Dynamically maintains input types (`int` or `float`) across all calculations.
+
+<Callout title="Zero Overhead & Dependencies" type="info">
+  `sizelib` is a pure-Python library with zero external dependencies and full `int`/`float` type preservation.
+</Callout>
+
+## API Summary
+
+| Domain | Helper (Scale to Base Unit) | Humanizer (Format to String) | Base Unit |
+| --- | --- | --- | --- |
+| Byte Size | [`size`](./size.mdx) | [`human_size()`](./human_size.mdx) | `bytes` |
+| Duration | [`time`](./time.mdx) | [`human_time()`](./human_time.mdx) | `seconds` |
+| Frequency | [`freq`](./freq.mdx) | [`human_freq()`](./human_freq.mdx) | `Hz` |
+| Transfer Rate | [`rate`](./rate.mdx) | [`human_rate()`](./human_rate.mdx) | `bytes/s` / `bits/s` |

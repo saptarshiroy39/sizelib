@@ -1,0 +1,134 @@
+---
+title: rate - Rate Helpers
+description: Binary and decimal byte-per-second and bit-per-second scaling helpers.
+icon: Gauge
+---
+
+- **Bytes (Binary) Helpers** - `b_s()`, `kib_s()`, `mib_s()`, `gib_s()`, `tib_s()`, `pib_s()`, `eib_s()`, `zib_s()`, and `yib_s()` return binary (`base=2` / 1024) byte-per-second unit calculations.
+- **Bytes (Decimal) Helpers** - `b_s()`, `kb_s()`, `mb_s()`, `gb_s()`, `tb_s()`, `pb_s()`, `eb_s()`, `zb_s()`, and `yb_s()` return decimal (`base=10` / 1000) byte-per-second unit calculations.
+- **Bits (Binary) Helpers** - `bps()`, `kibps()`, `mibps()`, `gibps()`, `tibps()`, `pibps()`, `eibps()`, `zibps()`, and `yibps()` return binary (`base=2` / 1024) bit-per-second unit calculations.
+- **Bits (Decimal) Helpers** - `bps()`, `kbps()`, `mbps()`, `gbps()`, `tbps()`, `pbps()`, `ebps()`, `zbps()`, and `ybps()` return decimal (`base=10` / 1000) bit-per-second unit calculations.
+- **Type Preservation** - Preserves input types (`int` or `float`) across calculations without precision loss.
+
+## Signature
+
+```python
+sizelib.rate.<helper>(value: int | float) -> int | float
+```
+
+Scales data transfer rate / bitrate value relative to `bytes/s` or `bits/s`.
+
+## Parameters
+
+<TypeTable
+  type={{
+    value: {
+      description:
+        "The rate value to scale (e.g. number of mebibytes/s or megabits/s).",
+      type: "int | float",
+      required: true,
+    },
+  }}
+/>
+
+## Returns
+
+`int | float` - Scaled rate value.
+
+## Helper Reference
+
+### Bytes - Binary (Base 2 / 1024)
+
+| Helper Method | Target Unit | Multiplier Scale | Value (input `1`) |
+| --- | --- | --- | --- |
+| `rate.b_s(value)` | bytes/s | `1` | `1` |
+| `rate.kib_s(value)` | kibibytes/s | `1,024` | `1,024` |
+| `rate.mib_s(value)` | mebibytes/s | `1,024^2` | `1,048,576` |
+| `rate.gib_s(value)` | gibibytes/s | `1,024^3` | `1,073,741,824` |
+| `rate.tib_s(value)` | tebibytes/s | `1,024^4` | `1,099,511,627,776` |
+| `rate.pib_s(value)` | pebibytes/s | `1,024^5` | `1,125,899,906,842,624` |
+| `rate.eib_s(value)` | exbibytes/s | `1,024^6` | `1,152,921,504,606,846,976` |
+| `rate.zib_s(value)` | zebibytes/s | `1,024^7` | `1,180,591,620,717,411,303,424` |
+| `rate.yib_s(value)` | yobibytes/s | `1,024^8` | `1,208,925,819,614,629,174,706,176` |
+
+### Bytes - Decimal (Base 10 / 1000)
+
+| Helper Method | Target Unit | Multiplier Scale | Value (input `1`) |
+| --- | --- | --- | --- |
+| `rate.b_s(value)` | bytes/s | `1` | `1` |
+| `rate.kb_s(value)` | kilobytes/s | `1,000` | `1,000` |
+| `rate.mb_s(value)` | megabytes/s | `1,000^2` | `1,000,000` |
+| `rate.gb_s(value)` | gigabytes/s | `1,000^3` | `1,000,000,000` |
+| `rate.tb_s(value)` | terabytes/s | `1,000^4` | `1,000,000,000,000` |
+| `rate.pb_s(value)` | petabytes/s | `1,000^5` | `1,000,000,000,000,000` |
+| `rate.eb_s(value)` | exabytes/s | `1,000^6` | `1,000,000,000,000,000,000` |
+| `rate.zb_s(value)` | zettabytes/s | `1,000^7` | `1,000,000,000,000,000,000,000` |
+| `rate.yb_s(value)` | yottabytes/s | `1,000^8` | `1,000,000,000,000,000,000,000,000` |
+
+### Bits - Binary (Base 2 / 1024)
+
+| Helper Method | Target Unit | Multiplier Scale | Value (input `1`) |
+| --- | --- | --- | --- |
+| `rate.bps(value)` | bits/s | `1` | `1` |
+| `rate.kibps(value)` | kibibits/s | `1,024` | `1,024` |
+| `rate.mibps(value)` | mebibits/s | `1,024^2` | `1,048,576` |
+| `rate.gibps(value)` | gibibits/s | `1,024^3` | `1,073,741,824` |
+| `rate.tibps(value)` | tebibits/s | `1,024^4` | `1,099,511,627,776` |
+| `rate.pibps(value)` | pebibits/s | `1,024^5` | `1,125,899,906,842,624` |
+| `rate.eibps(value)` | exbibits/s | `1,024^6` | `1,152,921,504,606,846,976` |
+| `rate.zibps(value)` | zebibits/s | `1,024^7` | `1,180,591,620,717,411,303,424` |
+| `rate.yibps(value)` | yobibits/s | `1,024^8` | `1,208,925,819,614,629,174,706,176` |
+
+### Bits - Decimal (Base 10 / 1000)
+
+| Helper Method | Target Unit | Multiplier Scale | Value (input `1`) |
+| --- | --- | --- | --- |
+| `rate.bps(value)` | bits/s | `1` | `1` |
+| `rate.kbps(value)` | kilobits/s | `1,000` | `1,000` |
+| `rate.mbps(value)` | megabits/s | `1,000^2` | `1,000,000` |
+| `rate.gbps(value)` | gigabits/s | `1,000^3` | `1,000,000,000` |
+| `rate.tbps(value)` | terabits/s | `1,000^4` | `1,000,000,000,000` |
+| `rate.pbps(value)` | petabits/s | `1,000^5` | `1,000,000,000,000,000` |
+| `rate.ebps(value)` | exabits/s | `1,000^6` | `1,000,000,000,000,000,000` |
+| `rate.zbps(value)` | zettabits/s | `1,000^7` | `1,000,000,000,000,000,000,000` |
+| `rate.ybps(value)` | yottabits/s | `1,000^8` | `1,000,000,000,000,000,000,000,000` |
+
+## Usage
+
+### Basic Usage
+
+```python title="rate API - Basic Usage"
+from sizelib import rate
+
+# Define bandwidth and bitrate constraints
+DISK_WRITE_RATE = rate.mib_s(500)       # 500 MiB/s (524288000 bytes/s)
+DOWNLOAD_SPEED = rate.mb_s(12.5)        # 12.5 MB/s (12500000 bytes/s)
+NETWORK_BANDWIDTH = rate.mbps(100)      # 100 Mbps (100000000 bits/s)
+BUFFER_RATE = rate.mibps(50)            # 50 Mibps (52428800 bits/s)
+INTERNET_SPEED = rate.gbps(1)           # 1 Gbps (1000000000 bits/s)
+```
+
+### Variables & Expressions
+
+```python title="rate API - Variables & Expressions"
+from sizelib import rate
+
+# Variables and expressions are fully supported
+target_speed = 50
+upload_limit = rate.mbps(target_speed)  # 50 Mbps (50000000 bits/s)
+```
+
+### Type Preservation
+
+```python title="rate API - Type Preservation"
+from sizelib import rate
+
+# Input types (int/float) are dynamically preserved
+BANDWIDTH = rate.mbps(100)
+print(BANDWIDTH)                        # Output: 100000000
+print(type(BANDWIDTH))                  # Output: <class 'int'>
+
+THROUGHPUT = rate.mb_s(1.5)
+print(THROUGHPUT)                       # Output: 1500000.0
+print(type(THROUGHPUT))                 # Output: <class 'float'>
+```
