@@ -1,11 +1,11 @@
 ---
-title: human_freq() - Format Frequency
+title: human_freq() - Format Freq
 description: Convert raw Hertz values into human-readable frequency strings.
 icon: Run
 ---
 
 - **Frequency Formatting** - Converts raw Hertz values into clean, readable frequency strings like `44.10 kHz`, `800 MHz`, `3.20 GHz`.
-- **Smart Decimal Precision** - Formats floats/decimals cleanly up to 2 decimal places.
+- **Decimal Precision** - Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 - **Full SI Range** - Automatically escalates across `Hz`, `kHz`, `MHz`, `GHz`, `THz`, `PHz`, `EHz`, `ZHz`, and `YHz`.
 
 ## Signature
@@ -33,7 +33,7 @@ Formats raw Hertz value into a clean, human-readable frequency string.
 `str` - Formatted human-readable frequency string.
 
 <Callout title="Validation" type="warn">
-  Passing a negative `hz` value raises `ValueError`.
+  Passing a negative `hz` value raises `ValueError`. Values near a threshold format at the lower unit (e.g., `999.999` → `"1000.00 Hz"`), values above `YHz` stay capped at `YHz`, and `inf`/`nan` raise `OverflowError`/`ValueError`.
 </Callout>
 
 ## Unit Escalation

@@ -14,10 +14,24 @@
   --color-fd-ring: oklch(0.715 0.143 215.221);
 }
 
+@theme {
+  --animate-float: float 2s ease-in-out infinite alternate;
+
+  @keyframes float {
+    to {
+      transform: translateY(-12px);
+    }
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-geist-serif);
   --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-fd-background);
+  --color-primary: var(--color-fd-primary);
+  --color-primary-foreground: var(--color-fd-primary-foreground);
+  --color-destructive: var(--color-fd-error);
 }
 
 html {
@@ -32,41 +46,21 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-@layer base {
-  body {
-    font-family: var(--font-sans);
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-
-  code,
-  pre {
-    font-family: var(--font-mono);
-  }
-}
-
+h1,
+h2,
+h3,
 .prose :is(h1, h2, h3) {
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.02em;
 }
 
-#nd-notebook-layout:has(> div[style*="100vh"]) {
+#nd-notebook-layout:has(> main[data-not-found]) {
   display: block !important;
 }
 
-#nd-notebook-layout:has(> div[style*="100vh"]) > :not(div[style*="100vh"]) {
+#nd-notebook-layout:has(> main[data-not-found]) > :not(main[data-not-found]) {
   display: none !important;
-}
-
-#nd-notebook-layout > div[style*="100vh"] {
-  font-family: var(--font-sans) !important;
 }
 
 :is(#nd-sidebar, #nd-sidebar-mobile) p {
@@ -74,4 +68,13 @@ html > body[data-scroll-locked] {
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) p:not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active] {
+  padding-block: 0.3125rem;
 }

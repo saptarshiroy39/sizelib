@@ -5,7 +5,7 @@ icon: Clock
 ---
 
 - **Time Scaling Helpers** - Methods like `ms()`, `s()`, `m()`, `h()`, `d()`, `w()`, `m28()`, `m29()`, `m30()`, `m31()`, `y()`, and `ly()` return second-scaled calculations.
-- **Type Preservation** - Maintains input types (`int` or `float`) for clean arithmetic.
+- **Type Preservation** - Maintains input types (`int` or `float`) for all helpers except `time.ms()`, which always returns `float` (since `MS = 0.001`).
 
 ## Signature
 

@@ -4,7 +4,7 @@ description: Type-safe Python helpers and humanizers for sizes, times, frequenci
 icon: Book
 ---
 
-`sizelib` is a Python library for calculating and humanizing file sizes, times, frequencies & data transfer rates. It offers a zero-overhead and highly readable API.
+`sizelib` is a Python library for calculating and humanizing file sizes, times, frequencies & data transfer rates. It offers a zero-dependency and highly readable API.
 
 ## Key Features
 
@@ -14,12 +14,12 @@ icon: Book
 - **Humanizing Times** - Convert raw second values into readable duration strings using [`human_time()`](./human_time.mdx).
 - **Frequency Helper Functions** - Define frequency units cleanly in Hertz (`hz`, `khz`, `mhz`, `ghz`, `thz`, `phz`, `ehz`, `zhz`, `yhz`) with [`freq`](./freq.mdx).
 - **Humanizing Frequencies** - Convert raw Hertz values into readable frequency strings using [`human_freq()`](./human_freq.mdx).
-- **Rate Helper Functions** - Define data transfer rate and bandwidth constraints cleanly (`bps`..`ybps`, `b_s`, `kib_s`..`yib_s`, `kb_s`..`yb_s`) with [`rate`](./rate.mdx).
+- **Rate Helper Functions** - Define data transfer rate and bandwidth constraints cleanly (`b_s`, `kib_s`..`yib_s`, `kb_s`..`yb_s`, `bps`, `kibps`..`yibps`, `kbps`..`ybps`) with [`rate`](./rate.mdx).
 - **Humanizing Rates** - Convert raw bit or byte rates into readable rate strings using [`human_rate()`](./human_rate.mdx).
-- **Type Preservation** - Dynamically maintains input types (`int` or `float`) across all calculations.
+- **Type Preservation** - Maintains input types (`int` or `float`) for all helpers except `time.ms()`, which returns `float` (since `MS = 0.001`).
 
-<Callout title="Zero Overhead & Dependencies" type="info">
-  `sizelib` is a pure-Python library with zero external dependencies and full `int`/`float` type preservation.
+<Callout title="Zero Dependencies" type="info">
+  `sizelib` is a pure-Python library with zero external dependencies and `int`/`float` type preservation (except `time.ms()`, which always returns `float`).
 </Callout>
 
 ## API Summary

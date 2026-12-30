@@ -5,7 +5,7 @@ icon: Run
 ---
 
 - **Duration Formatting** - Converts raw second values into clean, readable duration strings like `5 ms`, `45 s`, `1.50 h`, `2 d`.
-- **Smart Decimal Precision** - Formats floats/decimals cleanly up to 2 decimal places.
+- **Decimal Precision** - Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 - **Automatic Unit Escalation** - Automatically escalates duration steps across `ms`, `s`, `m`, `h`, `d`, and `w`.
 
 ## Signature
@@ -33,7 +33,7 @@ Formats raw seconds into a human-readable duration string.
 `str` - Formatted human-readable duration string.
 
 <Callout title="Validation" type="warn">
-  Passing a negative `seconds` value raises `ValueError`.
+  Passing a negative `seconds` value raises `ValueError`. Escalation caps at weeks (`w`, e.g., `time.y(1)` → `"52.14 w"`), values near a threshold format at the lower unit (e.g., `59.999` → `"60.00 s"`), and `inf`/`nan` raise `OverflowError`/`ValueError`.
 </Callout>
 
 ## Unit Escalation

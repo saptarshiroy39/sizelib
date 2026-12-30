@@ -166,11 +166,11 @@ print(human_rate(rate.mibps(2), base=2, bits=True)) # Output: 2 Mibps
 
 | FEATURE | DESCRIPTION |
 | :---: | :---: |
-| **Size Helpers** | Standardized functions for all major divisions (`kb`, `mb`, `gb`, `tb`, `pb`, `eb`, `zb`, `yb`, `kib`, `mib`, `gib`, `tib`, `pib`, `eib`, `zib`, `yib`) |
+| **Size Helpers** | Standardized functions for all major divisions (`b`, `kib`, `mib`, `gib`, `tib`, `pib`, `eib`, `zib`, `yib`, `kb`, `mb`, `gb`, `tb`, `pb`, `eb`, `zb`, `yb`) |
 | **Time Helpers** | Clean scaling for duration units (`ms`, `s`, `m`, `h`, `d`, `w`, `m28`, `m29`, `m30`, `m31`, `y`, `ly`) |
 | **Frequency Helpers** | Clean scaling for frequency units (`hz`, `khz`, `mhz`, `ghz`, `thz`, `phz`, `ehz`, `zhz`, `yhz`) |
 | **Rate Helpers** | Clean scaling for data transfer rate units (`b_s`, `kib_s`..`yib_s`, `kb_s`..`yb_s`, `bps`, `kibps`..`yibps`, `kbps`..`ybps`) |
-| **Type Preservation** | Dynamically maintains input types (returns int/floats accordingly) |
+| **Type Preservation** | Maintains input types (`int`/`float`) for all helpers except `time.ms()`, which returns `float` |
 | **Custom Bases** | Support for both binary (`base=2` / 1024) and decimal (`base=10` / 1000) formats |
 | **Ultra Minimalism** | Zero external dependencies with an optimized, lightweight iteration algorithm |
 
@@ -186,5 +186,5 @@ print(human_rate(rate.mibps(2), base=2, bits=True)) # Output: 2 Mibps
 ---
 
 <p align="center">
-  Made with 📄 by <a href="https://hirishi.in">Saptarshi Roy</a>
+  Made with 📄 by <a href="https://saptarshiroy.com">Saptarshi Roy</a>
 </p>

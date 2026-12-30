@@ -5,7 +5,7 @@ icon: Run
 ---
 
 - **String Formatting** - Converts raw bytes or bits per second into readable rate strings like `10 MiB/s`, `20 GB/s`, or `100 Mbps`.
-- **Smart Decimal Precision** - Formats floats/decimals cleanly up to 2 decimal places.
+- **Decimal Precision** - Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 - **Dual Bases & Bitrate Modes** - Supports binary bytes (`KiB/s`), decimal bytes (`KB/s`), binary bits (`Kibps`), and decimal bits (`kbps`).
 
 ## Signature
@@ -33,7 +33,7 @@ Formats a raw data rate into a clean, human-readable speed string.
     },
     bits: {
       description:
-        "Set to True to format as bit rates (bps, kbps, Mbps, Gbps...).",
+        "Set to True to format as bit rates (bps, kbps, Mbps... for base=10; Kibps, Mibps... for base=2).",
       type: "bool",
       default: "False",
     },
@@ -49,7 +49,7 @@ Formats a raw data rate into a clean, human-readable speed string.
 </Callout>
 
 <Callout title="Validation" type="warn">
-  Passing a negative `rate_val` or a `base` other than `2`, `10`, or `None` raises `ValueError`.
+  Passing a negative `rate_val` or a `base` other than `2`, `10`, or `None` raises `ValueError`. Note that `human_rate(rate.mibps(2), bits=True)` returns `"2.10 Mbps"` because `base` defaults to `10` when `bits=True`. Values near a threshold format at the lower unit, values cap at `YiB/s`/`YB/s`/`Yibps`/`Ybps`, and `inf`/`nan` raise `OverflowError`/`ValueError`.
 </Callout>
 
 ## Unit Escalation

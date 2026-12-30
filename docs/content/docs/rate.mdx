@@ -4,10 +4,10 @@ description: Binary and decimal byte-per-second and bit-per-second scaling helpe
 icon: Gauge
 ---
 
-- **Bytes (Binary) Helpers** - `b_s()`, `kib_s()`, `mib_s()`, `gib_s()`, `tib_s()`, `pib_s()`, `eib_s()`, `zib_s()`, and `yib_s()` return binary (`base=2` / 1024) byte-per-second unit calculations.
-- **Bytes (Decimal) Helpers** - `b_s()`, `kb_s()`, `mb_s()`, `gb_s()`, `tb_s()`, `pb_s()`, `eb_s()`, `zb_s()`, and `yb_s()` return decimal (`base=10` / 1000) byte-per-second unit calculations.
-- **Bits (Binary) Helpers** - `bps()`, `kibps()`, `mibps()`, `gibps()`, `tibps()`, `pibps()`, `eibps()`, `zibps()`, and `yibps()` return binary (`base=2` / 1024) bit-per-second unit calculations.
-- **Bits (Decimal) Helpers** - `bps()`, `kbps()`, `mbps()`, `gbps()`, `tbps()`, `pbps()`, `ebps()`, `zbps()`, and `ybps()` return decimal (`base=10` / 1000) bit-per-second unit calculations.
+- **Bytes (Binary) Helpers** - `kib_s()`, `mib_s()`, `gib_s()`, `tib_s()`, `pib_s()`, `eib_s()`, `zib_s()`, and `yib_s()` return binary (`base=2` / 1024) byte-per-second unit calculations (`b_s()` is the shared base unit, `1`).
+- **Bytes (Decimal) Helpers** - `kb_s()`, `mb_s()`, `gb_s()`, `tb_s()`, `pb_s()`, `eb_s()`, `zb_s()`, and `yb_s()` return decimal (`base=10` / 1000) byte-per-second unit calculations.
+- **Bits (Binary) Helpers** - `kibps()`, `mibps()`, `gibps()`, `tibps()`, `pibps()`, `eibps()`, `zibps()`, and `yibps()` return binary (`base=2` / 1024) bit-per-second unit calculations (`bps()` is the shared base unit, `1`).
+- **Bits (Decimal) Helpers** - `kbps()`, `mbps()`, `gbps()`, `tbps()`, `pbps()`, `ebps()`, `zbps()`, and `ybps()` return decimal (`base=10` / 1000) bit-per-second unit calculations.
 - **Type Preservation** - Preserves input types (`int` or `float`) across calculations without precision loss.
 
 ## Signature
@@ -55,7 +55,7 @@ Scales data transfer rate / bitrate value relative to `bytes/s` or `bits/s`.
 
 | Helper Method | Target Unit | Multiplier Scale | Value (input `1`) |
 | --- | --- | --- | --- |
-| `rate.b_s(value)` | bytes/s | `1` | `1` |
+| `rate.b_s(value)` | bytes/s (shared) | `1` | `1` |
 | `rate.kb_s(value)` | kilobytes/s | `1,000` | `1,000` |
 | `rate.mb_s(value)` | megabytes/s | `1,000^2` | `1,000,000` |
 | `rate.gb_s(value)` | gigabytes/s | `1,000^3` | `1,000,000,000` |
@@ -83,7 +83,7 @@ Scales data transfer rate / bitrate value relative to `bytes/s` or `bits/s`.
 
 | Helper Method | Target Unit | Multiplier Scale | Value (input `1`) |
 | --- | --- | --- | --- |
-| `rate.bps(value)` | bits/s | `1` | `1` |
+| `rate.bps(value)` | bits/s (shared) | `1` | `1` |
 | `rate.kbps(value)` | kilobits/s | `1,000` | `1,000` |
 | `rate.mbps(value)` | megabits/s | `1,000^2` | `1,000,000` |
 | `rate.gbps(value)` | gigabits/s | `1,000^3` | `1,000,000,000` |
