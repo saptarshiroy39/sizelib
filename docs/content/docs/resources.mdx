@@ -1,32 +1,80 @@
 ---
 title: Resources
-description: Official links for PyPI, GitHub, issue tracking, and sponsorship.
+description: Official links for GitHub, PyPI, issues, sponsorship, changelog, and license.
 icon: Box
 ---
 
+## Repository & Package
+
 <Cards>
   <Card
-    icon={<IconBrandPython className="text-emerald-500" />}
-    title="PyPI Package"
-    href="https://pypi.org/project/sizelib"
-    description="View releases and download instructions on the Python Package Index."
-  />
-  <Card
-    icon={<IconBrandGithub />}
-    title="GitHub Repository"
+    title={
+      <span className="inline-flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+        <Github className="[&_path]:fill-fd-foreground" aria-hidden="true" />
+        GitHub Repository
+      </span>
+    }
     href="https://github.com/saptarshiroy39/sizelib"
     description="Explore the source code, star the project, and clone the repository."
   />
   <Card
-    icon={<IconCircleDot className="text-blue-500" />}
-    title="Submit an Issue"
+    title={
+      <span className="inline-flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+        <Python aria-hidden="true" />
+        PyPI Package
+      </span>
+    }
+    href="https://pypi.org/project/sizelib"
+    description="View releases and download instructions on the Python Package Index."
+  />
+</Cards>
+
+## Community & Support
+
+<Cards>
+  <Card
+    title={
+      <span className="inline-flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+        <AzureBug aria-hidden="true" />
+        Submit an Issue
+      </span>
+    }
     href="https://github.com/saptarshiroy39/sizelib/issues"
-    description="Report bugs, request new features, or ask questions on our tracker."
+    description="Report bugs, request new features, or ask questions on the issue tracker."
   />
   <Card
-    icon={<IconHeart className="text-rose-500" />}
-    title="Support sizelib"
+    title={
+      <span className="inline-flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+        <GithubSponsors aria-hidden="true" />
+        Support sizelib
+      </span>
+    }
     href="https://github.com/sponsors/saptarshiroy39"
-    description="Donate to support the development of our open-source tools."
+    description="Sponsor and support the development of my open-source tools."
+  />
+</Cards>
+
+## Releases & License
+
+<Cards>
+  <Card
+    title={
+      <span className="inline-flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+        <KeepAChangelog aria-hidden="true" />
+        Changelog
+      </span>
+    }
+    href="/docs/changelog"
+    description="Track version history, release notes, and recent updates."
+  />
+  <Card
+    title={
+      <span className="inline-flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+        <OpenSourceInitiative aria-hidden="true" />
+        MIT License
+      </span>
+    }
+    href="https://github.com/saptarshiroy39/sizelib/blob/main/LICENSE"
+    description="Review the open-source license terms governing distribution and use."
   />
 </Cards>

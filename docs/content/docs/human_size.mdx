@@ -5,7 +5,7 @@ icon: Run
 ---
 
 - **String Formatting** - Converts raw bytes back into readable strings like `2 GiB` or `50 GB`.
-- **Smart Decimal Precision** - Formats floats/decimals cleanly up to 2 decimal places.
+- **Decimal Precision** - Formats whole numbers without decimals and non-integer values with 2 decimal places (`.2f`).
 - **Dual Bases** - Supports `base=2` (binary) and `base=10` (decimal) formatting output units.
 
 ## Signature
@@ -38,7 +38,7 @@ Formats a raw byte count into a clean, human-readable string.
 `str` - Formatted human-readable byte string.
 
 <Callout title="Validation" type="warn">
-  Passing a negative `size_bytes` or a `base` other than `2` or `10` raises `ValueError`.
+  Passing a negative `size_bytes` or a `base` other than `2` or `10` raises `ValueError`. Values near a threshold format at the lower unit (e.g., `1023.999` → `"1024.00 B"`), values above `YiB`/`YB` stay capped at that unit (e.g., `1024**9` → `"1024 YiB"`), and `inf`/`nan` raise `OverflowError`/`ValueError`.
 </Callout>
 
 ## Unit Escalation

@@ -1,10 +1,11 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { GeistSerif } from "geist/font/serif";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Figlet from "@/components/Figlet";
-import { Providers } from "@/components/Providers";
+import { RootProvider } from "fumadocs-ui/provider/next";
 import { appName, siteUrl } from "@/lib/shared";
 import "./global.css";
 
@@ -26,31 +27,9 @@ export const metadata: Metadata = {
   description:
     "A Python Library for Calculating and Humanizing file sizes, times, frequencies & data transfer rates.",
   applicationName: appName,
-  keywords: [
-    "Sizelib",
-    "sizelib.saptarshiroy.com",
-    "https://sizelib.saptarshiroy.com",
-    "Python Library",
-    "File Size",
-    "Time",
-    "Frequency",
-    "Hertz",
-    "Data Transfer Rate",
-    "Humanize",
-    "Bytes Utility",
-    "Python",
-    "PyPI",
-    "Python Package",
-    "Python Package Index",
-    "Saptarshi Roy",
-    "saptarshiroy39",
-    "hirishi",
-    "hirishi.in",
-    "https://hirishi.in",
-  ],
   robots: "index, follow",
   creator: "Saptarshi Roy",
-  authors: [{ name: "Saptarshi Roy", url: "https://hirishi.in" }],
+  authors: [{ name: "Saptarshi Roy", url: "https://saptarshiroy.com" }],
   openGraph: {
     title: appName,
     description:
@@ -87,10 +66,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col font-sans">
-        <Providers>
+        <RootProvider>
           <Figlet />
           {children}
-        </Providers>
+        </RootProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

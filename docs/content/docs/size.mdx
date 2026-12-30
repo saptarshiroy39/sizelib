@@ -4,8 +4,8 @@ description: Binary (1024) and decimal (1000) byte size scaling helpers.
 icon: Ruler3
 ---
 
-- **Binary Helpers** - Methods like `kib()`, `mib()`, `gib()`, `tib()`, `pib()`, `eib()`, `zib()`, and `yib()` return 1024-based unit calculations.
-- **Decimal Helpers** - Methods like `b()`, `kb()`, `mb()`, `gb()`, `tb()`, `pb()`, `eb()`, `zb()`, and `yb()` return 1000-based unit calculations.
+- **Binary Helpers** - Methods like `kib()`, `mib()`, `gib()`, `tib()`, `pib()`, `eib()`, `zib()`, and `yib()` return 1024-based unit calculations (`b()` is the shared base unit, `1`).
+- **Decimal Helpers** - Methods like `kb()`, `mb()`, `gb()`, `tb()`, `pb()`, `eb()`, `zb()`, and `yb()` return 1000-based unit calculations.
 - **Type Preservation** - Preserves input types (accepts and returns `int` or `float` without casting) to avoid arithmetic precision loss.
 
 ## Signature
@@ -52,7 +52,7 @@ Applies binary (1024) or decimal (1000) multiplication scale on the input value 
 
 | Helper Method | Base | Multiplier Scale | Value (input `1`) |
 | --- | --- | --- | --- |
-| `size.b(value)` | DEC (10) | `1` | `1` |
+| `size.b(value)` | BIN/DEC (shared) | `1` | `1` |
 | `size.kb(value)` | DEC (10) | `1,000` | `1,000` |
 | `size.mb(value)` | DEC (10) | `1,000^2` | `1,000,000` |
 | `size.gb(value)` | DEC (10) | `1,000^3` | `1,000,000,000` |

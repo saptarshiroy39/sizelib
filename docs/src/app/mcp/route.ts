@@ -1,7 +1,7 @@
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { registerSearchTool, registerSourceTools } from "fumadocs-core/mcp";
 import { createFromSource } from "fumadocs-core/search/server";
-import pkg from "../../../../package.json";
+import pkg from "../../../package.json";
 import { appName } from "@/lib/shared";
 import { docsLlms, source } from "@/lib/source";
 

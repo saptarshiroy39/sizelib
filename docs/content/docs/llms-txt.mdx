@@ -1,0 +1,32 @@
+---
+title: LLMs.txt
+description: Give AI tools these docs as plain Markdown.
+icon: FileText
+---
+
+These docs are also available as plain Markdown, which AI tools read more easily than web pages.
+
+| URL | What's in it |
+| --- | --- |
+| [`/llms.txt`](/llms.txt) | A list of every page, with links |
+| [`/llms-full.txt`](/llms-full.txt) | Every page, in one file |
+
+To give an AI chat the whole docs at once, paste in the link to `/llms-full.txt` or its contents.
+
+## One page as Markdown
+
+Add `.md` to any page's URL:
+
+```txt
+https://sizelib.saptarshiroy.com/docs/size.md
+```
+
+The docs overview is at `/docs.md`.
+
+Tools that send an `Accept: text/markdown` header get Markdown from the normal page URL:
+
+```bash
+curl -H "Accept: text/markdown" https://sizelib.saptarshiroy.com/docs/size
+```
+
+Every page also has a **Copy Markdown** button at the top, next to a menu to view the page as Markdown or open it in ChatGPT, Claude, Cursor, and more.

@@ -1,16 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isMarkdownPreferred, rewritePath } from "fumadocs-core/negotiation";
 
-const { rewrite: rewriteDocs } = rewritePath("/*path", "/llms.mdx/*path.md");
+const { rewrite: rewriteDocs } = rewritePath(
+  "/docs{/*path}",
+  "/llms.mdx/docs{/*path}.md",
+);
 
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (
-    pathname === "/" ||
-    pathname.startsWith("/api/") ||
-    /\.(md|txt)$/.test(pathname)
-  ) {
+  if (pathname.endsWith(".md")) {
     return NextResponse.next();
   }
 
@@ -22,5 +21,13 @@ export default function proxy(request: NextRequest) {
     });
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  if (pathname === "/docs" || pathname.startsWith("/docs/")) {
+    response.headers.append("Vary", "Accept");
+  }
+  return response;
 }
+
+export const config = {
+  matcher: ["/docs", "/docs/:path*"],
+};

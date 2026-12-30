@@ -8,12 +8,12 @@ const config = {
   async rewrites() {
     return [
       {
-        source: "/:path*.md",
-        destination: "/llms.mdx/:path*.md",
+        source: "/docs.md",
+        destination: "/llms.mdx/docs.md",
       },
       {
-        source: "/:path((?!robots\\.txt$|llms(?:-full)?\\.txt$).*)\\.txt",
-        destination: "/llms.mdx/:path.txt",
+        source: "/docs/:path*.md",
+        destination: "/llms.mdx/docs/:path*.md",
       },
     ];
   },

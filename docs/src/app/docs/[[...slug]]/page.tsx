@@ -4,17 +4,19 @@ import {
   DocsDescription,
   DocsPage,
   DocsTitle,
-  MarkdownCopyButton,
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/notebook/page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CopyMarkdownButton } from "@/components/CopyMarkdownButton";
 import { getMDXComponents } from "@/components/mdx";
 import { gitConfig } from "@/lib/shared";
-import { source } from "@/lib/source";
+import { docsLlms, source } from "@/lib/source";
+
+export const dynamicParams = false;
 
 export default async function Page(props: {
-  params: Promise<{ slug: string[] }>;
+  params: Promise<{ slug?: string[] }>;
 }) {
   const params = await props.params;
   const page = source.getPage(params.slug);
@@ -22,6 +24,7 @@ export default async function Page(props: {
 
   const MDX = page.data.body;
   const markdownUrl = `${page.url}.md`;
+  const markdown = await docsLlms.page(page);
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
@@ -32,7 +35,7 @@ export default async function Page(props: {
         {page.data.description}
       </DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <CopyMarkdownButton markdown={markdown} />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}
           githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/docs/content/docs/${encodeURI(page.path)}`}
@@ -54,7 +57,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(props: {
-  params: Promise<{ slug: string[] }>;
+  params: Promise<{ slug?: string[] }>;
 }): Promise<Metadata> {
   const params = await props.params;
   const page = source.getPage(params.slug);
@@ -63,5 +66,8 @@ export async function generateMetadata(props: {
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: {
+      canonical: page.url,
+    },
   };
 }
